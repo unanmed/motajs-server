@@ -1,0 +1,62 @@
+{
+    "name": "motajs-server",
+    "version": "1.0.0",
+    "description": "An Electron application with Vue and TypeScript",
+    "main": "./out/main/index.js",
+    "author": "example.com",
+    "homepage": "https://electron-vite.org",
+    "scripts": {
+        "format": "prettier --write .",
+        "lint": "eslint --cache .",
+        "typecheck:node": "tsc --noEmit -p tsconfig.node.json --composite false",
+        "typecheck:web": "vue-tsc --noEmit -p tsconfig.web.json --composite false",
+        "typecheck": "pnpm run typecheck:node && pnpm run typecheck:web",
+        "start": "electron-vite preview",
+        "dev": "electron-vite dev",
+        "build": "pnpm run typecheck && electron-vite build",
+        "postinstall": "electron-builder install-app-deps",
+        "build:unpack": "pnpm run build && electron-builder --dir",
+        "build:win": "pnpm run build && electron-builder --win",
+        "build:mac": "pnpm run build && electron-builder --mac",
+        "build:linux": "pnpm run build && electron-builder --linux"
+    },
+    "dependencies": {
+        "@ant-design/icons-vue": "^7.0.1",
+        "@electron-toolkit/preload": "^3.0.2",
+        "@electron-toolkit/utils": "^4.0.0",
+        "@xterm/xterm": "^5.5.0",
+        "ant-design-vue": "^4.2.6",
+        "electron-updater": "^6.3.9",
+        "eventemitter3": "^5.0.1",
+        "fs-extra": "^11.3.1",
+        "get-port": "^7.1.0",
+        "open": "^10.2.0",
+        "pnpm": "^10.14.0",
+        "tree-kill": "^1.2.2"
+    },
+    "devDependencies": {
+        "@electron-toolkit/eslint-config-prettier": "3.0.0",
+        "@electron-toolkit/eslint-config-ts": "^3.0.0",
+        "@electron-toolkit/tsconfig": "^1.0.1",
+        "@types/node": "^22.16.5",
+        "@vitejs/plugin-vue": "^6.0.0",
+        "electron": "^37.2.3",
+        "electron-builder": "^25.1.8",
+        "electron-vite": "^4.0.0",
+        "eslint": "^9.31.0",
+        "eslint-plugin-vue": "^10.3.0",
+        "prettier": "^3.6.2",
+        "typescript": "^5.8.3",
+        "vite": "^7.0.5",
+        "vue": "^3.5.17",
+        "vue-eslint-parser": "^10.2.0",
+        "vue-tsc": "^3.0.3"
+    },
+    "pnpm": {
+        "onlyBuiltDependencies": [
+            "core-js",
+            "electron",
+            "esbuild"
+        ]
+    }
+}
