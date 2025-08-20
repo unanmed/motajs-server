@@ -1,5 +1,5 @@
-appId: com.electron.app
-productName: motajs-server
+appId: com.h5mota.server.app
+productName: Server
 directories:
     buildResources: build
 files:
@@ -12,14 +12,19 @@ files:
 asarUnpack:
     - resources/**
     - node_modules/pnpm/**
-    - node_modules/@pnpm/**
 win:
-    executableName: motajs-server
+    executableName: Server
 nsis:
     artifactName: ${name}-${version}-setup.${ext}
     shortcutName: ${productName}
     uninstallDisplayName: ${productName}
-    createDesktopShortcut: always
+    oneClick: false
+    perMachine: false
+    allowElevation: true
+    createDesktopShortcut: true
+    createStartMenuShortcut: true
+    deleteAppDataOnUninstall: true
+    allowToChangeInstallationDirectory: true
 mac:
     entitlementsInherit: build/entitlements.mac.plist
     extendInfo:

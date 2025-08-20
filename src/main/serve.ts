@@ -49,6 +49,8 @@ export function createServe(win: BrowserWindow): void {
             // @ts-expect-error 类型错误
             open.default(`http://localhost:${vitePort}/`);
             // @ts-expect-error 类型错误
+            open.default(`http://127.0.0.1:${serverPort}/_docs/index.html`);
+            // @ts-expect-error 类型错误
             open.default(`http://127.0.0.1:${serverPort}/editor.html`);
 
             return { success: true, vitePort, serverPort };
