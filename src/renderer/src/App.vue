@@ -113,7 +113,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { Terminal } from '@xterm/xterm';
 
 const manager = new ProjectManager();
-let terminal = new Terminal();
+let terminal = new Terminal({ fontFamily: 'Consolas' });
 
 const terminalContainer = ref<HTMLDivElement>();
 const selected = ref(0);
@@ -145,9 +145,11 @@ const installDeps = async (): Promise<DepsStatus> => {
 const serve = async (): Promise<void> => {
     serverHint.value = '❗ 服务启动中';
     if (!project.value.depsInstalled) {
+        terminal.clear();
         const status = await installDeps();
         if (!status.success) return;
     }
+    terminal.clear();
     const status = await project.value.serve();
     if (status.success) {
         serverHint.value = '✅ 服务已启动';
@@ -183,9 +185,11 @@ const openServer = (): void => {
 
 const build = async (): Promise<void> => {
     if (!project.value.depsInstalled) {
+        terminal.clear();
         const status = await installDeps();
         if (!status.success) return;
     }
+    terminal.clear();
     message.info('已启动构建，请耐心等待！');
     const status = await project.value.build();
 
@@ -217,7 +221,8 @@ onMounted(() => {
     if (!terminalContainer.value) return;
     terminal.open(terminalContainer.value);
     window.api.onStdout(msg => {
-        terminal.writeln(msg);
+        const parsed = msg.replace(/([^\r])\n/g, '$1\r\n');
+        terminal.write(parsed);
     });
 });
 

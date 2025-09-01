@@ -23,7 +23,8 @@ export function execPnpm(cwd: string, command: string[]): ChildProcess {
 
     const child = fork(pnpmBin, command, {
         cwd: cwd,
-        stdio: 'pipe'
+        stdio: 'pipe',
+        silent: true
     });
 
     processSet.add(child);
@@ -48,7 +49,8 @@ export function runPnpmCommand(
         // 捕获 stdout
         child.stdout.on('data', data => {
             stdout?.(data);
-            win?.webContents.send('terminal-log', data.toString());
+            const str: string = data.toString();
+            win?.webContents.send('terminal-log', str);
         });
 
         // 捕获 stderr
