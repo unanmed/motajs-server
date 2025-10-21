@@ -41,9 +41,11 @@ export function createServe(win: BrowserWindow): void {
                         });
                     },
                     data => {
-                        if (data.includes('编辑器地址')) res();
+                        if (data.includes('文档地址')) res();
                     }
-                );
+                ).then(() => {
+                    win.webContents.send('serve-end');
+                });
             });
 
             // @ts-expect-error 类型错误

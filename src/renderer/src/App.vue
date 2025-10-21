@@ -158,13 +158,25 @@ const serve = async (): Promise<void> => {
     } else {
         depsHint.value = '❌ 服务启动失败';
     }
+    window.api.onceServeEnd(() => {
+        terminal.clear();
+        serverHint.value = '⚠️ 未启动服务';
+        viteURL.value = '未启动服务';
+        serverURL.value = '未启动服务';
+        terminal.write(`服务已成功关闭！\r\n`);
+    });
 };
 
-const stopServer = (): void => {
-    project.value.stopServer();
+const stopServer = async (): Promise<void> => {
+    serverHint.value = '⚠️ 服务关闭中';
+    viteURL.value = '服务关闭中';
+    serverURL.value = '服务关闭中';
+    await project.value.stopServer();
     serverHint.value = '⚠️ 未启动服务';
     viteURL.value = '未启动服务';
     serverURL.value = '未启动服务';
+    terminal.clear();
+    terminal.write(`服务已成功关闭！\r\n`);
 };
 
 const closeProject = (): void => {
@@ -184,6 +196,7 @@ const openServer = (): void => {
 };
 
 const build = async (): Promise<void> => {
+    await stopServer();
     if (!project.value.depsInstalled) {
         terminal.clear();
         const status = await installDeps();

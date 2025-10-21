@@ -11,7 +11,8 @@ const api = {
     serve: (path: string) => ipcRenderer.invoke('serve-tower', path),
     stopServer: (path: string) => ipcRenderer.invoke('stop-server', path),
     open: (url: string) => ipcRenderer.invoke('open-url', url),
-    build: (path: string) => ipcRenderer.invoke('build-tower', path)
+    build: (path: string) => ipcRenderer.invoke('build-tower', path),
+    onceServeEnd: (cb: () => void) => ipcRenderer.once('serve-end', cb)
 };
 
 // Use `contextBridge` APIs to expose Electron APIs to

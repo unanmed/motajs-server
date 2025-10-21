@@ -32,6 +32,7 @@ declare global {
             stopServer: (path: string) => void;
             open: (url: string) => void;
             build: (path: string) => Promise<BuildStatus>;
+            onceServeEnd: (cb: () => void) => void;
         };
     }
 }
